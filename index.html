@@ -1,0 +1,2672 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <!-- ================================================
+       LIBYA ONE — USSD SIMULATOR
+       Arquivo único consolidado (HTML + CSS + JS)
+       Simulador USSD para feira tecnológica africana
+       ================================================ -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Libya One — USSD Simulator</title>
+  <!-- PWA: Manifesto, tema e ícone -->
+  <link rel="manifest" href="data:application/manifest+json;base64,ewogICJuYW1lIjogIkxpYnlhIE9uZSIsCiAgInNob3J0X25hbWUiOiAiTGlieWEgT25lIiwKICAiZGVzY3JpcHRpb24iOiAiU2lzdGVtYSBVU1NEIExpYnlhIE9uZSDigJQgSW5mb3JtYcOnw6NvIGUgRW1lcmfDqm5jaWEiLAogICJzdGFydF91cmwiOiAiLi8iLAogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLAogICJvcmllbnRhdGlvbiI6ICJwb3J0cmFpdCIsCiAgImJhY2tncm91bmRfY29sb3IiOiAiIzBhMWEwYSIsCiAgInRoZW1lX2NvbG9yIjogIiMwYTFhMGEiLAogICJpY29ucyI6IFsKICAgIHsKICAgICAgInNyYyI6ICJkYXRhOmltYWdlL3N2Zyt4bWw7YmFzZTY0LFBITjJaeUI0Yld4dWN6MGlhSFIwY0RvdkwzZDNkeTUzTXk1dmNtY3ZNakF3TUM5emRtY2lJSGRwWkhSb1BTSXhPVElpSUdobGFXZG9kRDBpTVRreUlpQjJhV1YzUW05NFBTSXdJREFnTVRreUlERTVNaUkrUEhKbFkzUWdkMmxrZEdnOUlqRTVNaUlnYUdWcFoyaDBQU0l4T1RJaUlHWnBiR3c5SWlNd1lURmhNR0VpSUhKNFBTSXpNaUl2UGp4MFpYaDBJSGc5SWprMklpQjVQU0k0TUNJZ1ptOXVkQzFtWVcxcGJIazlJbTF2Ym05emNHRmpaU0lnWm05dWRDMXphWHBsUFNJeU9DSWdabWxzYkQwaUl6TTVabVl4TkNJZ2RHVjRkQzFoYm1Ob2IzSTlJbTFwWkdSc1pTSWdabTl1ZEMxM1pXbG5hSFE5SW1KdmJHUWlQa3hKUWxsQlBDOTBaWGgwUGp4MFpYaDBJSGc5SWprMklpQjVQU0l4TVRZaUlHWnZiblF0Wm1GdGFXeDVQU0p0YjI1dmMzQmhZMlVpSUdadmJuUXRjMmw2WlQwaU1qZ2lJR1pwYkd3OUlpTXpPV1ptTVRRaUlIUmxlSFF0WVc1amFHOXlQU0p0YVdSa2JHVWlJR1p2Ym5RdGQyVnBaMmgwUFNKaWIyeGtJajVQVGtVOEwzUmxlSFErUEhSbGVIUWdlRDBpT1RZaUlIazlJakUxTUNJZ1ptOXVkQzFtWVcxcGJIazlJbTF2Ym05emNHRmpaU0lnWm05dWRDMXphWHBsUFNJeE5DSWdabWxzYkQwaUl6RmhOMkV3WVNJZ2RHVjRkQzFoYm1Ob2IzSTlJbTFwWkdSc1pTSStWVk5UUkR3dmRHVjRkRDQ4TDNOMlp6ND0iLAogICAgICAic2l6ZXMiOiAiMTkyeDE5MiIsCiAgICAgICJ0eXBlIjogImltYWdlL3N2Zyt4bWwiLAogICAgICAicHVycG9zZSI6ICJhbnkgbWFza2FibGUiCiAgICB9CiAgXQp9">
+  <meta name="theme-color" content="#0a1a0a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Libya One">
+  <!-- Ícone para iOS -->
+  <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiB2aWV3Qm94PSIwIDAgMTkyIDE5MiI+PHJlY3Qgd2lkdGg9IjE5MiIgaGVpZ2h0PSIxOTIiIGZpbGw9IiMwYTFhMGEiIHJ4PSIzMiIvPjx0ZXh0IHg9Ijk2IiB5PSI4MCIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSIyOCIgZmlsbD0iIzM5ZmYxNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9ImJvbGQiPkxJQllBPC90ZXh0Pjx0ZXh0IHg9Ijk2IiB5PSIxMTYiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjgiIGZpbGw9IiMzOWZmMTQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSJib2xkIj5PTkU8L3RleHQ+PHRleHQgeD0iOTYiIHk9IjE1MCIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzFhN2EwYSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+VVNTRDwvdGV4dD48L3N2Zz4=">
+  <!-- Ícone para Android/Chrome -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiB2aWV3Qm94PSIwIDAgMTkyIDE5MiI+PHJlY3Qgd2lkdGg9IjE5MiIgaGVpZ2h0PSIxOTIiIGZpbGw9IiMwYTFhMGEiIHJ4PSIzMiIvPjx0ZXh0IHg9Ijk2IiB5PSI4MCIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSIyOCIgZmlsbD0iIzM5ZmYxNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9ImJvbGQiPkxJQllBPC90ZXh0Pjx0ZXh0IHg9Ijk2IiB5PSIxMTYiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjgiIGZpbGw9IiMzOWZmMTQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSJib2xkIj5PTkU8L3RleHQ+PHRleHQgeD0iOTYiIHk9IjE1MCIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzFhN2EwYSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+VVNTRDwvdGV4dD48L3N2Zz4=">
+
+  <style>
+/* ================================================
+   LIBYA ONE — USSD SIMULATOR
+   Folha de estilos principal
+   Estética: LCD monocromático, telefone de botão africano
+   ================================================ */
+
+/* ---- RESET E FONTES GLOBAIS ---- */
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent; /* Remove destaque azul em Android */
+  user-select: none;
+}
+
+/* Variáveis de cor — facilita personalização */
+:root {
+  --lcd-bg: #0a1a0a;           /* Fundo escuro da tela */
+  --lcd-green: #39ff14;        /* Verde neon principal */
+  --lcd-green-dim: #1a7a0a;    /* Verde escurecido */
+  --lcd-green-mid: #22cc0a;    /* Verde médio */
+  --lcd-amber: #ffb300;        /* Âmbar para alertas */
+  --lcd-red: #ff2222;          /* Vermelho de emergência */
+  --phone-dark: #1a1a1a;       /* Corpo escuro do telefone */
+  --phone-mid: #282828;        /* Tom médio do telefone */
+  --phone-light: #363636;      /* Tom claro do telefone */
+  --phone-accent: #444;        /* Acentuação metálica */
+  --btn-bg: #1e1e1e;           /* Fundo dos botões */
+  --btn-press: #0a0a0a;        /* Fundo ao pressionar */
+  --btn-text: #c8c8c8;         /* Texto dos botões */
+  --key-border: #555;          /* Borda das teclas */
+  --shadow-glow: rgba(57,255,20,0.15); /* Brilho verde */
+}
+
+/* ---- CORPO DA PÁGINA ---- */
+body {
+  background: #0d0d0d;
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(30,60,20,0.3) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(20,40,10,0.2) 0%, transparent 50%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Share Tech Mono', monospace;
+  overflow-x: hidden;
+  padding: 10px 0 30px;
+}
+
+/* ---- CONTENTOR DO TELEFONE ---- */
+.phone-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+/* ============================================
+   CORPO FÍSICO DO TELEFONE
+   ============================================ */
+.phone-body {
+  position: relative;
+  width: 290px;
+  min-height: 560px;
+  background: linear-gradient(160deg, #2a2a2a 0%, #1a1a1a 40%, #141414 100%);
+  border-radius: 28px 28px 36px 36px;
+  padding: 12px 14px 18px;
+  box-shadow:
+    0 0 0 1px #444,
+    0 0 0 2px #222,
+    4px 8px 30px rgba(0,0,0,0.8),
+    -2px -2px 6px rgba(80,80,80,0.1),
+    inset 0 1px 0 rgba(255,255,255,0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  /* Textura sutil de plástico */
+  background-image:
+    linear-gradient(160deg, #2a2a2a 0%, #1a1a1a 40%, #141414 100%),
+    repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.05) 2px, rgba(0,0,0,0.05) 4px);
+}
+
+/* ---- PARTE SUPERIOR ---- */
+.phone-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 4px 0 2px;
+}
+
+/* Altifalante superior */
+.earpiece {
+  width: 60px;
+  height: 6px;
+  background: #111;
+  border-radius: 3px;
+  box-shadow:
+    inset 0 1px 2px rgba(0,0,0,0.9),
+    0 0 0 1px #333;
+  /* Grade de microfone simulada */
+  background-image: repeating-linear-gradient(
+    90deg,
+    #111 0px, #111 3px,
+    #1a1a1a 3px, #1a1a1a 5px
+  );
+}
+
+/* Câmara frontal */
+.front-camera {
+  width: 7px;
+  height: 7px;
+  background: radial-gradient(circle, #222 40%, #111 100%);
+  border-radius: 50%;
+  border: 1px solid #333;
+  box-shadow: inset 0 0 2px rgba(0,0,0,0.8);
+}
+
+/* ============================================
+   MOLDURA DA TELA
+   ============================================ */
+.screen-bezel {
+  background: #0d0d0d;
+  border-radius: 8px;
+  padding: 6px;
+  box-shadow:
+    inset 0 2px 8px rgba(0,0,0,0.8),
+    0 0 0 1px #333,
+    0 0 20px rgba(57,255,20,0.05);
+  border: 2px solid #1a1a1a;
+}
+
+/* ============================================
+   TELA LCD PRINCIPAL
+   ============================================ */
+.screen {
+  position: relative;
+  width: 100%;
+  height: 190px;
+  background: var(--lcd-bg);
+  border-radius: 4px;
+  overflow: hidden;
+  /* Efeito de tela LCD ligeiramente iluminada */
+  box-shadow:
+    inset 0 0 20px rgba(0,0,0,0.5),
+    0 0 8px rgba(57,255,20,0.1);
+  display: flex;
+  flex-direction: column;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+/* Efeito de linhas de scan CRT/LCD */
+.screen-scanline {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.08) 2px,
+    rgba(0,0,0,0.08) 4px
+  );
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Brilho suave na tela */
+.screen-glow {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 40%;
+  background: linear-gradient(to bottom, rgba(57,255,20,0.03), transparent);
+  pointer-events: none;
+  z-index: 9;
+}
+
+/* ---- BARRA DE STATUS ---- */
+.status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 5px 2px;
+  border-bottom: 1px solid var(--lcd-green-dim);
+  height: 16px;
+}
+
+/* Barras de sinal */
+.signal-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 10px;
+}
+
+.bar {
+  width: 3px;
+  background: var(--lcd-green-dim);
+  border-radius: 1px;
+  display: block;
+  transition: background 0.5s;
+}
+
+.b1 { height: 3px; }
+.b2 { height: 5px; }
+.b3 { height: 7px; }
+.b4 { height: 10px; }
+
+/* Barras ativas (cheias de sinal) */
+.bar.active {
+  background: var(--lcd-green);
+}
+
+/* Nome da operadora na barra de status */
+.operator-name {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 7px;
+  color: var(--lcd-green);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Ícone de bateria */
+.battery-icon {
+  position: relative;
+  width: 18px;
+  height: 9px;
+  border: 1px solid var(--lcd-green-mid);
+  border-radius: 1px;
+  display: flex;
+  align-items: center;
+}
+
+.battery-fill {
+  height: 100%;
+  background: var(--lcd-green);
+  border-radius: 1px;
+  width: 75%;
+  transition: width 1s linear;
+}
+
+.battery-tip {
+  position: absolute;
+  right: -4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 5px;
+  background: var(--lcd-green-mid);
+  border-radius: 0 1px 1px 0;
+}
+
+/* ---- ÁREA DO RELÓGIO ---- */
+.clock-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 0 2px;
+  border-bottom: 1px solid rgba(57,255,20,0.15);
+}
+
+.clock-time {
+  font-family: 'VT323', monospace;
+  font-size: 28px;
+  color: var(--lcd-green);
+  line-height: 1;
+  text-shadow: 0 0 8px rgba(57,255,20,0.6);
+  letter-spacing: 2px;
+}
+
+.clock-date {
+  font-size: 7px;
+  color: var(--lcd-green-dim);
+  letter-spacing: 1px;
+  margin-top: 1px;
+}
+
+/* ---- ÁREA DE CONTEÚDO USSD ---- */
+.ussd-content {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ---- TELA INATIVA (idle) ---- */
+.idle-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 4px 6px;
+}
+
+.idle-logo {
+  font-family: 'VT323', monospace;
+  font-size: 22px;
+  color: var(--lcd-green);
+  text-shadow: 0 0 10px rgba(57,255,20,0.8);
+  letter-spacing: 3px;
+  animation: idlePulse 3s ease-in-out infinite;
+}
+
+@keyframes idlePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.idle-sub {
+  font-size: 9px;
+  color: var(--lcd-green-dim);
+  margin-top: 3px;
+  letter-spacing: 1px;
+}
+
+.idle-hint {
+  font-size: 8px;
+  color: var(--lcd-green-mid);
+  margin-top: 8px;
+  animation: blinkHint 1.5s step-end infinite;
+}
+
+@keyframes blinkHint {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Mensagem push simulada */
+.push-msg {
+  margin-top: 6px;
+  font-size: 7px;
+  color: var(--lcd-amber);
+  text-align: center;
+  max-width: 100%;
+  line-height: 1.4;
+  min-height: 14px;
+  transition: opacity 0.5s;
+}
+
+/* ---- MENU USSD ---- */
+.menu-container {
+  height: 100%;
+  overflow: hidden;
+  padding: 3px 5px;
+  animation: menuFadeIn 0.3s ease;
+}
+
+@keyframes menuFadeIn {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.menu-title {
+  font-size: 8px;
+  color: var(--lcd-green);
+  text-align: center;
+  padding: 2px 0;
+  border-bottom: 1px solid var(--lcd-green-dim);
+  margin-bottom: 3px;
+  letter-spacing: 1px;
+  line-height: 1.3;
+  font-weight: bold;
+  text-shadow: 0 0 5px rgba(57,255,20,0.5);
+}
+
+.menu-body {
+  font-size: 8px;
+  color: var(--lcd-green-mid);
+  line-height: 1.6;
+  overflow: hidden;
+  max-height: 78px;
+}
+
+.menu-body .menu-item {
+  display: block;
+  padding: 1px 0;
+  transition: color 0.15s;
+}
+
+.menu-body .menu-item.selected {
+  color: var(--lcd-green);
+  text-shadow: 0 0 4px rgba(57,255,20,0.6);
+  background: rgba(57,255,20,0.08);
+}
+
+.menu-body .menu-item.highlighted {
+  color: var(--lcd-amber);
+}
+
+/* Informações longas */
+.menu-body .info-block {
+  font-size: 7px;
+  line-height: 1.5;
+  color: var(--lcd-green-mid);
+  white-space: pre-wrap;
+}
+
+/* Disponibilidade colorida */
+.avail-ok { color: var(--lcd-green) !important; }
+.avail-busy { color: var(--lcd-amber) !important; }
+.avail-emerg { color: var(--lcd-red) !important; }
+
+/* ---- TELA DE PROCESSAMENTO ---- */
+.processing-screen {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  animation: menuFadeIn 0.2s ease;
+}
+
+.proc-text {
+  font-size: 9px;
+  color: var(--lcd-green);
+  text-align: center;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+
+.proc-dots {
+  font-size: 14px;
+  color: var(--lcd-green);
+  text-shadow: 0 0 6px rgba(57,255,20,0.8);
+  animation: dotsPulse 0.8s step-end infinite;
+  letter-spacing: 4px;
+}
+
+@keyframes dotsPulse {
+  0% { content: '●'; opacity: 1; }
+  33% { opacity: 0.5; }
+  66% { opacity: 0.2; }
+  100% { opacity: 1; }
+}
+
+/* Alerta de emergência — borda vermelha pulsante */
+.screen.emergency-mode {
+  box-shadow:
+    inset 0 0 10px rgba(255,34,34,0.2),
+    0 0 12px rgba(255,34,34,0.4);
+  animation: emergencyPulse 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes emergencyPulse {
+  from { box-shadow: inset 0 0 10px rgba(255,34,34,0.1), 0 0 8px rgba(255,34,34,0.3); }
+  to { box-shadow: inset 0 0 16px rgba(255,34,34,0.4), 0 0 20px rgba(255,34,34,0.6); }
+}
+
+/* ---- CAMPO DE ENTRADA USSD ---- */
+.input-area {
+  padding: 3px 4px;
+  border-top: 1px solid var(--lcd-green-dim);
+  background: rgba(0,0,0,0.3);
+  min-height: 16px;
+}
+
+.input-display {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 8px;
+  color: var(--lcd-green);
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.input-prefix {
+  color: var(--lcd-green-dim);
+  flex-shrink: 0;
+}
+
+.input-value {
+  color: var(--lcd-green);
+  letter-spacing: 1px;
+}
+
+.cursor-blink {
+  animation: cursorBlink 1s step-end infinite;
+  color: var(--lcd-green);
+}
+
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ============================================
+   BOTÕES DE NAVEGAÇÃO (soft-keys + d-pad)
+   ============================================ */
+.nav-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 2px 4px;
+}
+
+/* Botões soft-key esquerdo e direito */
+.soft-btn {
+  flex: 0 0 56px;
+  height: 30px;
+  background: linear-gradient(180deg, #333 0%, #222 60%, #1a1a1a 100%);
+  border: 1px solid #555;
+  border-radius: 6px;
+  color: var(--btn-text);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-shadow:
+    0 2px 4px rgba(0,0,0,0.6),
+    inset 0 1px 0 rgba(255,255,255,0.08);
+  transition: all 0.1s ease;
+  outline: none;
+  text-transform: uppercase;
+}
+
+.soft-btn:active, .soft-btn.pressed {
+  transform: translateY(1px);
+  background: linear-gradient(180deg, #1a1a1a 0%, #222 100%);
+  box-shadow: 0 0 2px rgba(0,0,0,0.8), inset 0 1px 3px rgba(0,0,0,0.6);
+}
+
+/* D-pad central */
+.dpad {
+  flex: 0 0 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.dpad-middle-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* Botões do d-pad (setas) */
+.dpad-up, .dpad-down, .dpad-left, .dpad-right {
+  width: 22px;
+  height: 16px;
+  background: linear-gradient(180deg, #333 0%, #222 100%);
+  border: 1px solid #555;
+  border-radius: 3px;
+  color: var(--lcd-green-mid);
+  font-size: 7px;
+  cursor: pointer;
+  outline: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.1s;
+}
+
+.dpad-up:active, .dpad-down:active,
+.dpad-left:active, .dpad-right:active {
+  background: #1a1a1a;
+  transform: scale(0.95);
+}
+
+/* Botão OK central do d-pad */
+.dpad-ok {
+  width: 30px;
+  height: 30px;
+  background: radial-gradient(circle at 40% 35%, #444, #222);
+  border: 2px solid #666;
+  border-radius: 50%;
+  color: var(--lcd-green);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  outline: none;
+  box-shadow:
+    0 2px 6px rgba(0,0,0,0.7),
+    inset 0 1px 0 rgba(255,255,255,0.1),
+    0 0 0 1px #333;
+  transition: all 0.1s;
+}
+
+.dpad-ok:active {
+  transform: scale(0.92);
+  background: radial-gradient(circle at 50% 50%, #333, #1a1a1a);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.8), inset 0 1px 3px rgba(0,0,0,0.5);
+}
+
+/* ============================================
+   TECLADO NUMÉRICO
+   ============================================ */
+.keypad {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 4px 2px 2px;
+}
+
+.key-row {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Teclas individuais */
+.key {
+  width: 68px;
+  height: 34px;
+  background: linear-gradient(180deg, #333 0%, #252525 50%, #1e1e1e 100%);
+  border: 1px solid var(--key-border);
+  border-radius: 6px;
+  cursor: pointer;
+  outline: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0px;
+  box-shadow:
+    0 3px 0 #111,
+    0 4px 6px rgba(0,0,0,0.5),
+    inset 0 1px 0 rgba(255,255,255,0.07);
+  transition: all 0.08s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Número principal da tecla */
+.key-num {
+  font-family: 'VT323', monospace;
+  font-size: 18px;
+  color: #e8e8e8;
+  line-height: 1;
+  display: block;
+}
+
+/* Letras auxiliares da tecla */
+.key-alpha {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 5px;
+  color: #888;
+  letter-spacing: 0.5px;
+  display: block;
+  line-height: 1;
+}
+
+/* Efeito de pressionar tecla */
+.key:active, .key.key-flash {
+  transform: translateY(2px);
+  box-shadow:
+    0 1px 0 #111,
+    0 1px 3px rgba(0,0,0,0.6),
+    inset 0 2px 4px rgba(0,0,0,0.4);
+  background: linear-gradient(180deg, #1e1e1e 0%, #252525 100%);
+}
+
+/* Reflexo ao pressionar */
+.key::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 40%;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.06), transparent);
+  pointer-events: none;
+}
+
+/* Teclas especiais * e # */
+.key-star .key-num,
+.key-hash .key-num {
+  font-size: 22px;
+  color: var(--lcd-green-mid);
+}
+
+.key-zero .key-num {
+  font-size: 18px;
+}
+
+/* ============================================
+   PARTE INFERIOR DO TELEFONE
+   ============================================ */
+.phone-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 0 2px;
+}
+
+/* Furos do microfone */
+.mic-holes {
+  display: grid;
+  grid-template-columns: repeat(9, 4px);
+  gap: 3px;
+}
+
+.mic-holes span {
+  width: 3px;
+  height: 3px;
+  background: #111;
+  border-radius: 50%;
+  box-shadow: inset 0 1px 1px rgba(0,0,0,0.9);
+}
+
+/* ============================================
+   NOTIFICAÇÃO / POPUP FLUTUANTE
+   ============================================ */
+.popup-notify {
+  position: fixed;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-80px);
+  background: rgba(10,26,10,0.95);
+  border: 1px solid var(--lcd-green-dim);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: var(--lcd-green);
+  max-width: 260px;
+  text-align: center;
+  z-index: 200;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.8), 0 0 10px rgba(57,255,20,0.1);
+}
+
+.popup-notify.visible {
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ============================================
+   ANIMAÇÃO DE DIGITAÇÃO
+   ============================================ */
+@keyframes typeIn {
+  from { opacity: 0; transform: translateX(-4px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.type-anim {
+  animation: typeIn 0.15s ease forwards;
+}
+
+/* ============================================
+   TRANSIÇÃO DE MENU
+   ============================================ */
+@keyframes slideMenu {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   RESPONSIVIDADE — telas pequenas
+   ============================================ */
+@media (max-width: 320px) {
+  .phone-body {
+    width: 260px;
+  }
+  .key {
+    width: 60px;
+    height: 30px;
+  }
+  .key-num {
+    font-size: 16px;
+  }
+  .clock-time {
+    font-size: 24px;
+  }
+}
+
+@media (max-height: 700px) {
+  body {
+    align-items: flex-start;
+    padding-top: 10px;
+  }
+  .screen {
+    height: 170px;
+  }
+}
+
+/* ============================================
+   MODO PAISAGEM — bloquear rotação visual
+   ============================================ */
+@media (orientation: landscape) and (max-height: 500px) {
+  .phone-body {
+    transform: scale(0.75);
+    transform-origin: top center;
+  }
+}
+
+/* ============================================
+   SELEÇÃO DE ITEM NO MENU (destaque)
+   ============================================ */
+.menu-selected {
+  color: var(--lcd-green) !important;
+  background: rgba(57,255,20,0.1);
+  padding-left: 2px;
+}
+
+/* ============================================
+   ALERTA SOS — fundo avermelhado pulsante
+   ============================================ */
+.sos-active .screen-bezel {
+  border-color: rgba(255,34,34,0.5);
+  box-shadow: inset 0 0 20px rgba(255,34,34,0.2), 0 0 15px rgba(255,34,34,0.3);
+}
+
+/* ============================================
+   INFORMAÇÃO — cor âmbar
+   ============================================ */
+.info-highlight {
+  color: var(--lcd-amber);
+}
+
+
+/* ============================================
+   BOTÕES CALL (verde) e END (vermelho)
+   Posicionados acima do d-pad, como telefone real
+   ============================================ */
+.call-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2px 10px;
+  gap: 20px;
+}
+
+/* Botão ligar — verde */
+.call-btn {
+  flex: 1;
+  height: 32px;
+  background: linear-gradient(180deg, #1a6b1a 0%, #0d4d0d 100%);
+  border: 1px solid #2a9a2a;
+  border-radius: 8px;
+  color: #5eff5e;
+  font-size: 18px;
+  cursor: pointer;
+  outline: none;
+  box-shadow:
+    0 3px 0 #082808,
+    0 4px 8px rgba(0,0,0,0.5),
+    inset 0 1px 0 rgba(255,255,255,0.1);
+  transition: all 0.08s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.call-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #082808, inset 0 2px 4px rgba(0,0,0,0.4);
+}
+
+/* Botão desligar — vermelho */
+.end-btn {
+  flex: 1;
+  height: 32px;
+  background: linear-gradient(180deg, #6b1a1a 0%, #4d0d0d 100%);
+  border: 1px solid #9a2a2a;
+  border-radius: 8px;
+  color: #ff5e5e;
+  font-size: 18px;
+  cursor: pointer;
+  outline: none;
+  box-shadow:
+    0 3px 0 #280808,
+    0 4px 8px rgba(0,0,0,0.5),
+    inset 0 1px 0 rgba(255,255,255,0.1);
+  transition: all 0.08s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.end-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #280808, inset 0 2px 4px rgba(0,0,0,0.4);
+}
+
+.end-btn.pressed, .call-btn.pressed {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #000, inset 0 2px 4px rgba(0,0,0,0.5);
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- ============================================
+       CONTENTOR PRINCIPAL DO TELEFONE
+       ============================================ -->
+  <div class="phone-wrapper">
+
+    <!-- Corpo físico do telefone -->
+    <div class="phone-body">
+
+      <!-- ---- PARTE SUPERIOR DO TELEFONE ---- -->
+      <div class="phone-top">
+        <!-- Altifalante superior (earpiece) -->
+        <div class="earpiece"></div>
+        <!-- Câmera frontal -->
+        <div class="front-camera"></div>
+      </div>
+
+      <!-- ---- MOLDURA DA TELA ---- -->
+      <div class="screen-bezel">
+
+        <!-- Tela LCD principal -->
+        <div class="screen" id="mainScreen">
+
+          <!-- Barra de status superior -->
+          <div class="status-bar">
+            <!-- Sinal de rede -->
+            <div class="signal-bars" id="signalBars">
+              <span class="bar b1"></span>
+              <span class="bar b2"></span>
+              <span class="bar b3"></span>
+              <span class="bar b4"></span>
+            </div>
+            <!-- Nome da operadora -->
+            <div class="operator-name" id="operatorName">LIBYA ONE</div>
+            <!-- Bateria -->
+            <div class="battery-icon">
+              <div class="battery-fill" id="batteryFill"></div>
+              <div class="battery-tip"></div>
+            </div>
+          </div>
+
+          <!-- Relógio e data -->
+          <div class="clock-area">
+            <div class="clock-time" id="clockTime">00:00</div>
+            <div class="clock-date" id="clockDate">01/01/2024</div>
+          </div>
+
+          <!-- Área de conteúdo USSD -->
+          <div class="ussd-content" id="ussdContent">
+            <!-- Mensagem de boas-vindas na tela inicial -->
+            <div class="idle-screen" id="idleScreen">
+              <div class="idle-logo">LIBYA ONE</div>
+              <div class="idle-sub">خدمات المعلومات</div>
+              <div class="idle-hint">Prima * para iniciar</div>
+              <!-- Mensagens push simuladas -->
+              <div class="push-msg" id="pushMsg"></div>
+            </div>
+            <!-- Container de menus USSD (oculto inicialmente) -->
+            <div class="menu-container" id="menuContainer" style="display:none;">
+              <div class="menu-title" id="menuTitle"></div>
+              <div class="menu-body" id="menuBody"></div>
+            </div>
+            <!-- Ecrã de processamento (oculto inicialmente) -->
+            <div class="processing-screen" id="processingScreen" style="display:none;">
+              <div class="proc-text">A processar pedido…</div>
+              <div class="proc-dots" id="procDots">●</div>
+            </div>
+          </div>
+
+          <!-- Campo de entrada do código USSD -->
+          <div class="input-area">
+            <div class="input-display" id="inputDisplay">
+              <span class="input-prefix">USSD:</span>
+              <span class="input-value" id="inputValue"></span>
+              <span class="cursor-blink">_</span>
+            </div>
+          </div>
+
+          <!-- Efeito de brilho/scan da tela LCD -->
+          <div class="screen-scanline"></div>
+          <div class="screen-glow"></div>
+        </div>
+        <!-- Fim da tela -->
+      </div>
+      <!-- Fim da moldura da tela -->
+
+      <!-- ---- BOTÕES CALL / END (linha superior real de telefone) ---- -->
+      <div class="call-row">
+        <!-- Botão ligar — verde, como telefone de botão real -->
+        <button class="call-btn" id="btnCall" onclick="pressMenu()">
+          <span class="call-icon">&#9742;</span>
+        </button>
+        <!-- Botão desligar — vermelho, encerra sessão -->
+        <button class="end-btn" id="btnEnd" onclick="pressEnd()">
+          <span class="end-icon">&#9743;</span>
+        </button>
+      </div>
+
+      <!-- ---- BOTÕES DE NAVEGAÇÃO (meio) ---- -->
+      <div class="nav-buttons">
+        <!-- Botão esquerdo de soft-key -->
+        <button class="soft-btn left-soft" id="btnMenu" onclick="pressMenu()">
+          <span>MENU</span>
+        </button>
+        <!-- Botão central de navegação (D-pad) -->
+        <div class="dpad">
+          <button class="dpad-up" onclick="navUp()">▲</button>
+          <div class="dpad-middle-row">
+            <button class="dpad-left" onclick="navLeft()">◄</button>
+            <button class="dpad-ok" id="btnOK" onclick="pressOK()">OK</button>
+            <button class="dpad-right" onclick="navRight()">►</button>
+          </div>
+          <button class="dpad-down" onclick="navDown()">▼</button>
+        </div>
+        <!-- Botão direito de soft-key -->
+        <button class="soft-btn right-soft" id="btnBack" onclick="pressBack()">
+          <span>VOLTA</span>
+        </button>
+      </div>
+
+      <!-- ---- TECLADO NUMÉRICO ---- -->
+      <div class="keypad">
+        <!-- Linha 1: 1, 2, 3 -->
+        <div class="key-row">
+          <button class="key" onclick="pressKey('1')">
+            <span class="key-num">1</span>
+            <span class="key-alpha"></span>
+          </button>
+          <button class="key" onclick="pressKey('2')">
+            <span class="key-num">2</span>
+            <span class="key-alpha">ABC</span>
+          </button>
+          <button class="key" onclick="pressKey('3')">
+            <span class="key-num">3</span>
+            <span class="key-alpha">DEF</span>
+          </button>
+        </div>
+        <!-- Linha 2: 4, 5, 6 -->
+        <div class="key-row">
+          <button class="key" onclick="pressKey('4')">
+            <span class="key-num">4</span>
+            <span class="key-alpha">GHI</span>
+          </button>
+          <button class="key" onclick="pressKey('5')">
+            <span class="key-num">5</span>
+            <span class="key-alpha">JKL</span>
+          </button>
+          <button class="key" onclick="pressKey('6')">
+            <span class="key-num">6</span>
+            <span class="key-alpha">MNO</span>
+          </button>
+        </div>
+        <!-- Linha 3: 7, 8, 9 -->
+        <div class="key-row">
+          <button class="key" onclick="pressKey('7')">
+            <span class="key-num">7</span>
+            <span class="key-alpha">PQRS</span>
+          </button>
+          <button class="key" onclick="pressKey('8')">
+            <span class="key-num">8</span>
+            <span class="key-alpha">TUV</span>
+          </button>
+          <button class="key" onclick="pressKey('9')">
+            <span class="key-num">9</span>
+            <span class="key-alpha">WXYZ</span>
+          </button>
+        </div>
+        <!-- Linha 4: *, 0, # -->
+        <div class="key-row">
+          <button class="key key-star" onclick="pressKey('*')">
+            <span class="key-num">*</span>
+          </button>
+          <button class="key key-zero" onclick="pressKey('0')">
+            <span class="key-num">0</span>
+            <span class="key-alpha">+</span>
+          </button>
+          <button class="key key-hash" onclick="pressKey('#')">
+            <span class="key-num">#</span>
+          </button>
+        </div>
+      </div>
+      <!-- Fim do teclado -->
+
+      <!-- ---- PARTE INFERIOR DO TELEFONE ---- -->
+      <div class="phone-bottom">
+        <!-- Microfone -->
+        <div class="mic-holes">
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+    </div>
+    <!-- Fim do corpo do telefone -->
+    </div>
+  <!-- Fim do contentor principal -->
+
+  <script>
+/* ================================================
+   LIBYA ONE — USSD SIMULATOR
+   Script principal (script.js)
+   Sistema USSD completo com menus, animações e sons
+   ================================================ */
+
+'use strict';
+
+/* ============================================
+   ESTADO GLOBAL DA APLICAÇÃO
+   ============================================ */
+
+// Estado atual do sistema USSD
+const Estado = {
+  entradaAtual: '',          // Texto digitado pelo utilizador
+  menuAtual: null,           // Menu visível no momento
+  historico: [],             // Pilha de menus anteriores
+  sessaoAtiva: false,        // Se há sessão USSD aberta
+  timerSessao: null,         // Timer de expiração de sessão
+  timerBateria: null,        // Timer de bateria
+  nivelBateria: 85,          // Nível atual da bateria (%)
+  sinal: 4,                  // Barras de sinal (1-4)
+  idiomaAtual: 'pt',         // Idioma atual: pt/ar/en/fr
+  selecaoMenu: 0,            // Índice do item selecionado no menu
+  itenMenu: [],              // Itens do menu atual para navegação
+  emergenciaAtiva: false,    // Se modo emergência está ativo
+  processando: false,        // Se está a processar USSD
+};
+
+/* ============================================
+   TEXTOS MULTILÍNGUES
+   ============================================ */
+
+const Idiomas = {
+  pt: {
+    processando: 'A processar pedido…',
+    sessaoExpirada: 'Sessão terminada.\nDia = sem actividade.',
+    bemVindo: 'BEM-VINDO AO\nLIBYA ONE',
+    sair: 'Obrigado!\nLIBYA ONE',
+    hint: 'Prima * para iniciar',
+    erroCode: 'Código inválido.\nTente novamente.',
+  },
+  ar: {
+    processando: 'جاري المعالجة…',
+    sessaoExpirada: 'انتهت الجلسة.',
+    bemVindo: 'مرحباً بكم\nLIBYA ONE',
+    sair: 'شكراً لك!\nLIBYA ONE',
+    hint: 'اضغط * للبدء',
+    erroCode: 'رمز غير صالح.',
+  },
+  en: {
+    processando: 'Processing request…',
+    sessaoExpirada: 'Session expired.',
+    bemVindo: 'WELCOME TO\nLIBYA ONE',
+    sair: 'Thank you!\nLIBYA ONE',
+    hint: 'Press * to start',
+    erroCode: 'Invalid code. Try again.',
+  },
+  fr: {
+    processando: 'Traitement en cours…',
+    sessaoExpirada: 'Session expirée.',
+    bemVindo: 'BIENVENUE\nLIBYA ONE',
+    sair: 'Merci!\nLIBYA ONE',
+    hint: 'Appuyez sur * pour commencer',
+    erroCode: 'Code invalide. Réessayez.',
+  }
+};
+
+/* ============================================
+   DEFINIÇÃO DOS MENUS USSD
+   ============================================ */
+
+const Menus = {
+
+  // ---- MENU PRINCIPAL ----
+  principal: {
+    titulo: 'LIBYA ONE\nخدمات المعلومات',
+    itens: [
+      { num: '1', label: '1. Emergência', acao: 'emergencia' },
+      { num: '2', label: '2. Hospitais', acao: 'hospitais' },
+      { num: '3', label: '3. Informações Públicas', acao: 'informacoes' },
+      { num: '4', label: '4. Segurança', acao: 'seguranca' },
+      { num: '5', label: '5. Assistente Local', acao: 'assistente' },
+      { num: '6', label: '6. Internet & Rede', acao: 'internet' },
+      { num: '7', label: '7. Notícias', acao: 'noticias' },
+      { num: '8', label: '8. Idiomas', acao: 'idiomas' },
+      { num: '0', label: '0. Sair', acao: 'sair' },
+    ]
+  },
+
+  // ---- MENU EMERGÊNCIA ----
+  emergencia: {
+    titulo: '🆘 EMERGÊNCIA\nLIBYA ONE',
+    itens: [
+      { num: '1', label: '1. Ambulância', acao: 'ambulancia' },
+      { num: '2', label: '2. Polícia', acao: 'policia' },
+      { num: '3', label: '3. Bombeiros', acao: 'bombeiros' },
+      { num: '4', label: '4. SOS Feminino', acao: 'sosFem' },
+      { num: '5', label: '5. Criança Perdida', acao: 'crianca' },
+      { num: '6', label: '6. Desastres', acao: 'desastres' },
+      { num: '7', label: '7. Hospitais disponíveis', acao: 'hospitais' },
+      { num: '8', label: '8. Voltar', acao: '__voltar' },
+    ],
+    emergencia: true  // Ativa modo visual de emergência
+  },
+
+  // ---- AMBULÂNCIA ----
+  ambulancia: {
+    titulo: '🚑 AMBULÂNCIA',
+    itens: [
+      { num: '1', label: '1. Ligar Agora (+218-91-1)', acao: 'tel:+21891100' },
+      { num: '2', label: '2. Estado: DISPONÍVEL', acao: null },
+      { num: '3', label: '3. Tempo: ~8 min', acao: null },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ],
+    emergencia: true
+  },
+
+  // ---- POLÍCIA ----
+  policia: {
+    titulo: '🚔 POLÍCIA',
+    itens: [
+      { num: '1', label: '1. Ligar Agora (+218-92-2)', acao: 'tel:+21892200' },
+      { num: '2', label: '2. Estado: ATIVO', acao: null },
+      { num: '3', label: '3. Patrulha nas ruas: Sim', acao: null },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ],
+    emergencia: true
+  },
+
+  // ---- BOMBEIROS ----
+  bombeiros: {
+    titulo: '🔥 BOMBEIROS',
+    itens: [
+      { num: '1', label: '1. Ligar (+218-93-3)', acao: 'tel:+21893300' },
+      { num: '2', label: '2. Estado: DISPONÍVEL', acao: null },
+      { num: '3', label: '3. Unidades ativas: 3', acao: null },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ],
+    emergencia: true
+  },
+
+  // ---- SOS FEMININO ----
+  sosFem: {
+    titulo: '🆘 SOS FEMININO',
+    itens: [
+      { num: '1', label: '1. Linha direta: +218-94-4', acao: 'tel:+21894400' },
+      { num: '2', label: '2. Chat anônimo', acao: 'chatAnon' },
+      { num: '3', label: '3. Abrigo disponível: Sim', acao: null },
+      { num: '4', label: '4. Localização segura', acao: 'abrigoSeg' },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ],
+    emergencia: true
+  },
+
+  // ---- CRIANÇA PERDIDA ----
+  crianca: {
+    titulo: '👶 CRIANÇA PERDIDA',
+    itens: [
+      { num: '1', label: '1. Reportar (+218-95-5)', acao: 'tel:+21895500' },
+      { num: '2', label: '2. Últimas ocorrências: 0', acao: null },
+      { num: '3', label: '3. Centro de acolhimento', acao: 'centroAcolh' },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ],
+    emergencia: true
+  },
+
+  // ---- DESASTRES ----
+  desastres: {
+    titulo: '⚠ ALERTAS DESASTRES',
+    itens: [
+      { num: '1', label: '1. Nível atual: BAIXO', acao: null },
+      { num: '2', label: '2. Alerta sísmico: Nenhum', acao: null },
+      { num: '3', label: '3. Inundações: Nenhuma', acao: null },
+      { num: '4', label: '4. Centro de evacuação', acao: 'evacuacao' },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ]
+  },
+
+  // ---- HOSPITAIS ----
+  hospitais: {
+    titulo: 'HOSPITAIS PRÓXIMOS\nTripoli',
+    itens: [
+      { num: '1', label: '1. Hosp.Central Tripoli', acao: 'hospCentral' },
+      { num: '2', label: '2. Al Hayat Medical', acao: 'hospHayat' },
+      { num: '3', label: '3. Clínica Al Nour', acao: 'hospNour' },
+      { num: '4', label: '4. Farmácias abertas', acao: 'farmacias' },
+      { num: '5', label: '5. Ver mais (3+)', acao: 'maiasHospitais' },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ]
+  },
+
+  // ---- HOSPITAL CENTRAL TRIPOLI ----
+  hospCentral: {
+    titulo: 'HOSPITAL CENTRAL\nTRIPOLI',
+    itens: [
+      { num: '', label: '● Estado: DISPONÍVEL', classe: 'avail-ok', acao: null },
+      { num: '', label: '● Emerg. 24h: SIM', classe: 'avail-ok', acao: null },
+      { num: '', label: '● Distância: ~2.3km', acao: null },
+      { num: '1', label: '1. Ligar: +218-21-360', acao: 'tel:+21821360' },
+      { num: '2', label: '2. Ambulância', acao: 'ambulancia' },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ]
+  },
+
+  // ---- AL HAYAT MEDICAL ----
+  hospHayat: {
+    titulo: 'AL HAYAT MEDICAL\nTRIPOLI',
+    itens: [
+      { num: '', label: '● Estado: EMERG. ABERTA', classe: 'avail-emerg', acao: null },
+      { num: '', label: '● Emerg. 24h: SIM', classe: 'avail-ok', acao: null },
+      { num: '', label: '● Distância: ~4.1km', acao: null },
+      { num: '1', label: '1. Ligar: +218-21-444', acao: 'tel:+21821444' },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ]
+  },
+
+  // ---- CLÍNICA AL NOUR ----
+  hospNour: {
+    titulo: 'CLÍNICA AL NOUR\nTRIPOLI',
+    itens: [
+      { num: '', label: '● Estado: LOTADO', classe: 'avail-busy', acao: null },
+      { num: '', label: '● Emerg. 24h: NÃO', acao: null },
+      { num: '', label: '● Distância: ~1.8km', acao: null },
+      { num: '1', label: '1. Ligar: +218-21-222', acao: 'tel:+21821222' },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ]
+  },
+
+  // ---- FARMÁCIAS ----
+  farmacias: {
+    titulo: 'FARMÁCIAS ABERTAS\nPróximas',
+    itens: [
+      { num: '1', label: '1. Farmácia Al Shifa', acao: 'telFarm1' },
+      { num: '', label: '   Aberta 24h ✓', classe: 'avail-ok', acao: null },
+      { num: '2', label: '2. Pharma Plus', acao: 'telFarm2' },
+      { num: '', label: '   Aberta até 22h', acao: null },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ]
+  },
+
+  // ---- INFORMAÇÕES PÚBLICAS ----
+  informacoes: {
+    titulo: 'INFORMAÇÕES PÚBLICAS\nLibya One',
+    itens: [
+      { num: '1', label: '1. Saúde', acao: 'infoSaude' },
+      { num: '2', label: '2. Segurança', acao: 'infoSeg' },
+      { num: '3', label: '3. Água', acao: 'infoAgua' },
+      { num: '4', label: '4. Energia', acao: 'infoEnergia' },
+      { num: '5', label: '5. Educação', acao: 'infoEduc' },
+      { num: '6', label: '6. Transporte', acao: 'infoTransp' },
+      { num: '7', label: '7. Eventos', acao: 'infoEventos' },
+      { num: '8', label: '8. Notícias locais', acao: 'noticias' },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ]
+  },
+
+  // ---- INFO SAÚDE ----
+  infoSaude: {
+    titulo: 'SAÚDE PÚBLICA',
+    itens: [
+      { num: '', label: '> Vacinação COVID: 68%', acao: null },
+      { num: '', label: '> Alertas activos: 0', acao: null },
+      { num: '', label: '> Clínicas abertas: 12', acao: null },
+      { num: '', label: '> Linha saúde: 1441', acao: null },
+      { num: '1', label: '1. Ligar linha saúde', acao: 'tel:1441' },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ]
+  },
+
+  // ---- INFO SEGURANÇA ----
+  infoSeg: {
+    titulo: 'SEGURANÇA PÚBLICA',
+    itens: [
+      { num: '', label: '> Nível: ESTÁVEL', classe: 'avail-ok', acao: null },
+      { num: '', label: '> Patrulha activa: Sim', acao: null },
+      { num: '', label: '> Zonas restritas: 2', acao: null },
+      { num: '1', label: '1. Ligar polícia', acao: 'policia' },
+      { num: '2', label: '2. Mapa de zonas', acao: null },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ]
+  },
+
+  // ---- INFO ÁGUA ----
+  infoAgua: {
+    titulo: 'ÁGUA E SANEAMENTO',
+    itens: [
+      { num: '', label: '> Qualidade: BOA', classe: 'avail-ok', acao: null },
+      { num: '', label: '> Pressão: Normal', acao: null },
+      { num: '', label: '> Interrupção: Nenhuma', acao: null },
+      { num: '1', label: '1. Reportar problema', acao: 'tel:+21891700' },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ]
+  },
+
+  // ---- INFO ENERGIA ----
+  infoEnergia: {
+    titulo: 'ENERGIA ELÉCTRICA',
+    itens: [
+      { num: '', label: '> Rede: 80% operacional', acao: null },
+      { num: '', label: '> Cortes hoje: 2h', classe: 'avail-busy', acao: null },
+      { num: '', label: '> Próximo corte: 18h', acao: null },
+      { num: '1', label: '1. Reportar falha', acao: 'tel:+21892800' },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ]
+  },
+
+  // ---- INFO EDUCAÇÃO ----
+  infoEduc: {
+    titulo: 'EDUCAÇÃO',
+    itens: [
+      { num: '', label: '> Escolas abertas: Sim', classe: 'avail-ok', acao: null },
+      { num: '', label: '> Aulas online: Sim', acao: null },
+      { num: '', label: '> Inscrições: Abertas', acao: null },
+      { num: '1', label: '1. Info escolas', acao: 'tel:+21893900' },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ]
+  },
+
+  // ---- INFO TRANSPORTE ----
+  infoTransp: {
+    titulo: 'TRANSPORTE',
+    itens: [
+      { num: '', label: '> Autocarros: Normal', classe: 'avail-ok', acao: null },
+      { num: '', label: '> Táxis: Disponíveis', acao: null },
+      { num: '', label: '> Estradas: Ok', acao: null },
+      { num: '1', label: '1. Táxi Libya (+218-20)', acao: 'tel:+21820000' },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ]
+  },
+
+  // ---- EVENTOS ----
+  infoEventos: {
+    titulo: 'EVENTOS LOCAIS',
+    itens: [
+      { num: '', label: '> Feira Tecnologia: Hj', classe: 'info-highlight', acao: null },
+      { num: '', label: '  Local: Centro Tripoli', acao: null },
+      { num: '', label: '> Mercado semanal: Sex', acao: null },
+      { num: '', label: '> Reunião comunidade:', acao: null },
+      { num: '', label: '  Sábado 10h - Praça', acao: null },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ]
+  },
+
+  // ---- SEGURANÇA (do menu principal) ----
+  seguranca: {
+    titulo: 'SEGURANÇA\nLibya One',
+    itens: [
+      { num: '1', label: '1. Nível actual: BAIXO', acao: null },
+      { num: '2', label: '2. Zonas a evitar', acao: 'zonasEvitar' },
+      { num: '3', label: '3. Posto policial', acao: 'postoPolicialInfo' },
+      { num: '4', label: '4. Dicas de segurança', acao: 'dicasSeg' },
+      { num: '5', label: '5. Ligar Polícia', acao: 'policia' },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ]
+  },
+
+  // ---- ZONAS A EVITAR ----
+  zonasEvitar: {
+    titulo: 'ZONAS A EVITAR\nTripoli',
+    itens: [
+      { num: '', label: '⚠ Zona Leste: CUIDADO', classe: 'avail-busy', acao: null },
+      { num: '', label: '⚠ Porto: RESTRITO', classe: 'avail-emerg', acao: null },
+      { num: '', label: '✓ Centro: SEGURO', classe: 'avail-ok', acao: null },
+      { num: '', label: '✓ Oeste: SEGURO', classe: 'avail-ok', acao: null },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ]
+  },
+
+  // ---- ASSISTENTE LOCAL ----
+  assistente: {
+    titulo: 'ASSISTENTE LOCAL\nLibya One AI',
+    itens: [
+      { num: '1', label: '1. Onde achar hospital?', acao: 'asstHosp' },
+      { num: '2', label: '2. Farmácia próxima', acao: 'farmacias' },
+      { num: '3', label: '3. Abrigo seguro', acao: 'abrigoSeg' },
+      { num: '4', label: '4. Internet disponível', acao: 'asstInternet' },
+      { num: '5', label: '5. Posto policial', acao: 'postoPolicialInfo' },
+      { num: '6', label: '6. Água potável', acao: 'asstAgua' },
+      { num: '7', label: '7. Pesquisar...', acao: 'pesquisa' },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ]
+  },
+
+  // ---- RESPOSTAS DO ASSISTENTE ----
+  asstHosp: {
+    titulo: 'ASSISTENTE: HOSPITAL',
+    itens: [
+      { num: '', label: '> O mais próximo:', acao: null },
+      { num: '', label: '  Hosp.Central ~2.3km', classe: 'avail-ok', acao: null },
+      { num: '', label: '> Direcção: Norte', acao: null },
+      { num: '', label: '> Aberto 24h: SIM', acao: null },
+      { num: '1', label: '1. Ver hospitais', acao: 'hospitais' },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ]
+  },
+
+  asstInternet: {
+    titulo: 'INTERNET PÚBLICA',
+    itens: [
+      { num: '', label: '> WiFi gratuito:', acao: null },
+      { num: '', label: '  Biblioteca Central', classe: 'avail-ok', acao: null },
+      { num: '', label: '  Praça Principal', classe: 'avail-ok', acao: null },
+      { num: '', label: '  Hospital Central', classe: 'avail-ok', acao: null },
+      { num: '', label: '> Velocidade: 5Mbps', acao: null },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ]
+  },
+
+  asstAgua: {
+    titulo: 'ÁGUA POTÁVEL',
+    itens: [
+      { num: '', label: '> Pontos de água:', acao: null },
+      { num: '', label: '  Praça Central ✓', classe: 'avail-ok', acao: null },
+      { num: '', label: '  Mercado Norte ✓', classe: 'avail-ok', acao: null },
+      { num: '', label: '  Bairro Oeste ✓', classe: 'avail-ok', acao: null },
+      { num: '', label: '> Qualidade: BOA', acao: null },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ]
+  },
+
+  abrigoSeg: {
+    titulo: 'ABRIGOS SEGUROS',
+    itens: [
+      { num: '', label: '> Centro Comunitário:', classe: 'avail-ok', acao: null },
+      { num: '', label: '  Capacidade: 50', acao: null },
+      { num: '', label: '> Escola Al Fateh:', classe: 'avail-ok', acao: null },
+      { num: '', label: '  Capacidade: 120', acao: null },
+      { num: '1', label: '1. Ligar coord. (+218)', acao: 'tel:+21899100' },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ]
+  },
+
+  postoPolicialInfo: {
+    titulo: 'POSTOS POLICIAIS',
+    itens: [
+      { num: '', label: '> Centro: 24h ABERTO', classe: 'avail-ok', acao: null },
+      { num: '', label: '  Rua Al Rashid 12', acao: null },
+      { num: '', label: '> Norte: 24h ABERTO', classe: 'avail-ok', acao: null },
+      { num: '', label: '  Av. Independência', acao: null },
+      { num: '1', label: '1. Ligar Polícia', acao: 'policia' },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ]
+  },
+
+  // ---- INTERNET & REDE ----
+  internet: {
+    titulo: 'INTERNET & REDE\nLibya One',
+    itens: [
+      { num: '', label: '> Sinal 4G: FORTE', classe: 'avail-ok', acao: null },
+      { num: '', label: '> Cobertura: 94%', acao: null },
+      { num: '', label: '> SMS: FUNCIONANDO', acao: null },
+      { num: '1', label: '1. Verificar saldo', acao: 'saldo' },
+      { num: '2', label: '2. Pacotes dados', acao: 'pacoteDados' },
+      { num: '3', label: '3. Suporte técnico', acao: 'suporte' },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ]
+  },
+
+  saldo: {
+    titulo: 'SALDO DA CONTA',
+    itens: [
+      { num: '', label: '> Número: +218-XX-XXXX', acao: null },
+      { num: '', label: '> Saldo: 12.50 LYD', classe: 'avail-ok', acao: null },
+      { num: '', label: '> Dados: 1.2 GB', acao: null },
+      { num: '', label: '> Validade: 30 dias', acao: null },
+      { num: '1', label: '1. Recarregar', acao: 'recarregar' },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ]
+  },
+
+  // ---- NOTÍCIAS ----
+  noticias: {
+    titulo: 'NOTÍCIAS LOCAIS\nLibya One',
+    itens: [
+      { num: '1', label: '1. Feira Tecnologia Hoje', acao: 'noticia1' },
+      { num: '2', label: '2. Saúde: Nova clínica', acao: 'noticia2' },
+      { num: '3', label: '3. Energia: Melhorias', acao: 'noticia3' },
+      { num: '4', label: '4. Transporte: Novos bus', acao: 'noticia4' },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ]
+  },
+
+  noticia1: {
+    titulo: 'NOTÍCIA',
+    itens: [
+      { num: '', label: 'FEIRA TECNOLOGIA 2024', acao: null },
+      { num: '', label: '------------------------', acao: null },
+      { num: '', label: 'Libya One apresenta', acao: null },
+      { num: '', label: 'serviços USSD na', acao: null },
+      { num: '', label: 'maior feira tech da', acao: null },
+      { num: '', label: 'região. Hoje no', acao: null },
+      { num: '', label: 'Centro de Tripoli.', acao: null },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ]
+  },
+
+  // ---- IDIOMAS ----
+  idiomas: {
+    titulo: 'SELECIONAR IDIOMA\nاختر اللغة',
+    itens: [
+      { num: '1', label: '1. Português', acao: '__idioma_pt' },
+      { num: '2', label: '2. العربية (Árabe)', acao: '__idioma_ar' },
+      { num: '3', label: '3. English', acao: '__idioma_en' },
+      { num: '4', label: '4. Français', acao: '__idioma_fr' },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ]
+  },
+
+  // ---- PESQUISA ----
+  pesquisa: {
+    titulo: 'PESQUISAR INFORMAÇÃO',
+    itens: [
+      { num: '', label: 'Digite um número:', acao: null },
+      { num: '1', label: '1. Hospital', acao: 'hospitais' },
+      { num: '2', label: '2. Farmácia', acao: 'farmacias' },
+      { num: '3', label: '3. Polícia', acao: 'policia' },
+      { num: '4', label: '4. Água potável', acao: 'asstAgua' },
+      { num: '5', label: '5. Transporte', acao: 'infoTransp' },
+      { num: '6', label: '6. Segurança', acao: 'zonasEvitar' },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ]
+  },
+
+  // ---- EVACUÇÃO ----
+  evacuacao: {
+    titulo: 'CENTRO EVACUAÇÃO',
+    itens: [
+      { num: '', label: '> Estádio Al Nasr', classe: 'avail-ok', acao: null },
+      { num: '', label: '  Capacidade: 500', acao: null },
+      { num: '', label: '> Escola Central', classe: 'avail-ok', acao: null },
+      { num: '', label: '  Capacidade: 200', acao: null },
+      { num: '1', label: '1. Coord.(+218-91-600)', acao: 'tel:+21891600' },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ]
+  },
+
+  // ---- DICAS SEGURANÇA ----
+  dicasSeg: {
+    titulo: 'DICAS DE SEGURANÇA',
+    itens: [
+      { num: '', label: '1. Mantenha documentos', acao: null },
+      { num: '', label: '   sempre consigo', acao: null },
+      { num: '', label: '2. Guarde nr Polícia:', acao: null },
+      { num: '', label: '   +218-92-2', acao: null },
+      { num: '', label: '3. Evite andar sozinho', acao: null },
+      { num: '', label: '   à noite', acao: null },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ]
+  },
+
+  // ---- MOREINFO HOSPITAIS ----
+  maiasHospitais: {
+    titulo: 'MAIS HOSPITAIS\nTripoli',
+    itens: [
+      { num: '1', label: '1. Hosp. Ibn Sina', acao: 'hospIbnSina' },
+      { num: '2', label: '2. Clínica Al Salam', acao: 'hospSalam' },
+      { num: '3', label: '3. Centro Med. Norte', acao: 'hospNorte' },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ]
+  },
+
+  hospIbnSina: {
+    titulo: 'HOSPITAL IBN SINA',
+    itens: [
+      { num: '', label: '● Estado: DISPONÍVEL', classe: 'avail-ok', acao: null },
+      { num: '', label: '● Distância: ~5.2km', acao: null },
+      { num: '1', label: '1. Ligar: +218-21-500', acao: 'tel:+21821500' },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ]
+  },
+
+  // ---- CHAT ANÓNIMO (SOS Feminino) ----
+  chatAnon: {
+    titulo: 'CHAT ANÓNIMO\nSOS Feminino',
+    itens: [
+      { num: '', label: 'Você está segura.', acao: null },
+      { num: '', label: 'Um operador irá', acao: null },
+      { num: '', label: 'responder em breve.', acao: null },
+      { num: '', label: '> Ref: #SEC-2024', acao: null },
+      { num: '1', label: '1. Ligar direto', acao: 'tel:+21894400' },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ],
+    emergencia: true
+  },
+
+  // ---- CENTRO ACOLHIMENTO ----
+  centroAcolh: {
+    titulo: 'CENTRO ACOLHIMENTO',
+    itens: [
+      { num: '', label: '> Centro Al Wafa', classe: 'avail-ok', acao: null },
+      { num: '', label: '  Capacidade: 30', acao: null },
+      { num: '', label: '  Aberto: 24h', acao: null },
+      { num: '1', label: '1. Ligar: +218-96-700', acao: 'tel:+21896700' },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ]
+  },
+
+  // ---- PACOTES DE DADOS ----
+  pacoteDados: {
+    titulo: 'PACOTES DE DADOS',
+    itens: [
+      { num: '1', label: '1. 1GB - 3.00 LYD', acao: null },
+      { num: '2', label: '2. 5GB - 10.00 LYD', acao: null },
+      { num: '3', label: '3. 20GB - 30.00 LYD', acao: null },
+      { num: '', label: 'Envie SMS "DADOS"', acao: null },
+      { num: '', label: 'para 1414', acao: null },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ]
+  },
+
+  // ---- SUPORTE TÉCNICO ----
+  suporte: {
+    titulo: 'SUPORTE TÉCNICO',
+    itens: [
+      { num: '1', label: '1. Ligar suporte', acao: 'tel:+21821900' },
+      { num: '2', label: '2. Horário: 8h-22h', acao: null },
+      { num: '3', label: '3. WhatsApp: +218219', acao: null },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ]
+  },
+
+  // ---- RECARREGAR ----
+  recarregar: {
+    titulo: 'RECARREGAR CONTA',
+    itens: [
+      { num: '', label: 'Introduza voucher:', acao: null },
+      { num: '', label: 'ou envie SMS:', acao: null },
+      { num: '', label: '"REC XXXXXXXXXXXX"', acao: null },
+      { num: '', label: 'para 1212', acao: null },
+      { num: '1', label: '1. Ligar (+218-21-1)', acao: 'tel:+21821100' },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ]
+  },
+
+  // ---- NOTÍCIAS 2,3,4 ----
+  noticia2: {
+    titulo: 'NOTÍCIA: SAÚDE',
+    itens: [
+      { num: '', label: 'NOVA CLÍNICA ABERTA', acao: null },
+      { num: '', label: '------------------------', acao: null },
+      { num: '', label: 'Clínica Al Nour', acao: null },
+      { num: '', label: 'expande serviços com', acao: null },
+      { num: '', label: '20 novos médicos.', acao: null },
+      { num: '', label: 'Consultas gratuitas', acao: null },
+      { num: '', label: 'às Segundas-feiras.', acao: null },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ]
+  },
+  noticia3: {
+    titulo: 'NOTÍCIA: ENERGIA',
+    itens: [
+      { num: '', label: 'MELHORIAS NA REDE', acao: null },
+      { num: '', label: '------------------------', acao: null },
+      { num: '', label: 'Governo anuncia', acao: null },
+      { num: '', label: 'redução de 40% nos', acao: null },
+      { num: '', label: 'cortes de energia.', acao: null },
+      { num: '', label: 'Novo gerador central', acao: null },
+      { num: '', label: 'operacional em breve.', acao: null },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ]
+  },
+  noticia4: {
+    titulo: 'NOTÍCIA: TRANSPORTE',
+    itens: [
+      { num: '', label: 'NOVOS AUTOCARROS', acao: null },
+      { num: '', label: '------------------------', acao: null },
+      { num: '', label: '30 novos autocarros', acao: null },
+      { num: '', label: 'na linha central.', acao: null },
+      { num: '', label: 'Bilhete: 0.50 LYD.', acao: null },
+      { num: '', label: 'Horário: 6h-23h', acao: null },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ]
+  },
+
+  // Hospitais extra
+  hospSalam: {
+    titulo: 'CLÍNICA AL SALAM',
+    itens: [
+      { num: '', label: '● Estado: DISPONÍVEL', classe: 'avail-ok', acao: null },
+      { num: '', label: '● Distância: ~3.8km', acao: null },
+      { num: '1', label: '1. Ligar: +218-21-600', acao: 'tel:+21821600' },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ]
+  },
+  hospNorte: {
+    titulo: 'CENTRO MED. NORTE',
+    itens: [
+      { num: '', label: '● Estado: DISPONÍVEL', classe: 'avail-ok', acao: null },
+      { num: '', label: '● Distância: ~6.1km', acao: null },
+      { num: '1', label: '1. Ligar: +218-21-700', acao: 'tel:+21821700' },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ]
+  },
+  telFarm1: {
+    titulo: 'FARMÁCIA AL SHIFA',
+    itens: [
+      { num: '', label: '● Aberta 24h ✓', classe: 'avail-ok', acao: null },
+      { num: '', label: '● Rua Al Jamahiriya', acao: null },
+      { num: '1', label: '1. Ligar: +218-21-800', acao: 'tel:+21821800' },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ]
+  },
+  telFarm2: {
+    titulo: 'PHARMA PLUS',
+    itens: [
+      { num: '', label: '● Aberta até 22h', classe: 'avail-busy', acao: null },
+      { num: '', label: '● Av. Omar Al Mukhtar', acao: null },
+      { num: '1', label: '1. Ligar: +218-21-900', acao: 'tel:+21821900' },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ]
+  },
+  infoSeg2: {
+    titulo: 'SEGURANÇA',
+    itens: [
+      { num: '1', label: '1. Nível: ESTÁVEL', acao: null },
+      { num: '0', label: '0. Voltar', acao: '__voltar' },
+    ]
+  },
+};
+
+/* ============================================
+   MAPEAMENTO DE CÓDIGOS USSD
+   ============================================ */
+
+const CodigosUSSD = {
+  '*101#': 'principal',
+  '*101*1#': 'emergencia',
+  '*101*2#': 'hospitais',
+  '*101*3#': 'informacoes',
+  '*101*4#': 'seguranca',
+  '*101*5#': 'assistente',
+  '*101*6#': 'internet',
+  '*101*7#': 'noticias',
+  '*101*8#': 'idiomas',
+  '*911#': 'emergencia',
+  '*112#': 'emergencia',
+  '*404#': 'hospitais',
+  '*100#': 'saldo',
+  '*123#': 'principal',
+  '*199#': 'suporte',
+};
+
+/* ============================================
+   MENSAGENS PUSH SIMULADAS
+   ============================================ */
+
+const MensagensPush = [
+  'Nova informação recebida',
+  'Alerta: Feira de Tecnologia hoje!',
+  'Libya One: Serviço disponível',
+  'Promoção: 2GB grátis hoje',
+  'Lembrete: Actualizar dados',
+  'SMS recebido de +218-XX',
+  'Saldo baixo: Recarregue',
+  'Sistema: Actualização disponível',
+];
+
+/* ============================================
+   CONTEXTO DE ÁUDIO — Sons leves de botão
+   ============================================ */
+
+let ctxAudio = null;
+
+// Inicializar contexto de áudio na primeira interacção
+function iniciarAudio() {
+  if (!ctxAudio) {
+    try {
+      ctxAudio = new (window.AudioContext || window.webkitAudioContext)();
+    } catch (e) {
+      ctxAudio = null;
+    }
+  }
+}
+
+// Tocar som de tecla pressionada
+function somTecla() {
+  if (!ctxAudio) return;
+  try {
+    const osc = ctxAudio.createOscillator();
+    const gain = ctxAudio.createGain();
+    osc.connect(gain);
+    gain.connect(ctxAudio.destination);
+    osc.frequency.setValueAtTime(800, ctxAudio.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(400, ctxAudio.currentTime + 0.05);
+    gain.gain.setValueAtTime(0.1, ctxAudio.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctxAudio.currentTime + 0.08);
+    osc.start(ctxAudio.currentTime);
+    osc.stop(ctxAudio.currentTime + 0.08);
+  } catch (e) {}
+}
+
+// Tocar som de processamento USSD
+function somProcessando() {
+  if (!ctxAudio) return;
+  try {
+    for (let i = 0; i < 3; i++) {
+      const osc = ctxAudio.createOscillator();
+      const gain = ctxAudio.createGain();
+      osc.connect(gain);
+      gain.connect(ctxAudio.destination);
+      const t = ctxAudio.currentTime + i * 0.15;
+      osc.frequency.setValueAtTime(600, t);
+      osc.frequency.exponentialRampToValueAtTime(300, t + 0.1);
+      gain.gain.setValueAtTime(0.05, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+      osc.start(t);
+      osc.stop(t + 0.12);
+    }
+  } catch (e) {}
+}
+
+// Tocar som de emergência (mais urgente)
+function somEmergencia() {
+  if (!ctxAudio) return;
+  try {
+    for (let i = 0; i < 4; i++) {
+      const osc = ctxAudio.createOscillator();
+      const gain = ctxAudio.createGain();
+      osc.connect(gain);
+      gain.connect(ctxAudio.destination);
+      const t = ctxAudio.currentTime + i * 0.2;
+      osc.frequency.setValueAtTime(i % 2 === 0 ? 1200 : 900, t);
+      gain.gain.setValueAtTime(0.12, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+      osc.start(t);
+      osc.stop(t + 0.18);
+    }
+  } catch (e) {}
+}
+
+/* ============================================
+   VIBRAÇÃO (Android)
+   ============================================ */
+
+function vibrar(padrao) {
+  if (navigator.vibrate) {
+    navigator.vibrate(padrao || [30]);
+  }
+}
+
+/* ============================================
+   RELÓGIO E DATA
+   ============================================ */
+
+function actualizarRelogio() {
+  const agora = new Date();
+  const h = String(agora.getHours()).padStart(2, '0');
+  const m = String(agora.getMinutes()).padStart(2, '0');
+  const d = String(agora.getDate()).padStart(2, '0');
+  const mo = String(agora.getMonth() + 1).padStart(2, '0');
+  const y = agora.getFullYear();
+  document.getElementById('clockTime').textContent = h + ':' + m;
+  document.getElementById('clockDate').textContent = d + '/' + mo + '/' + y;
+}
+
+/* ============================================
+   SINAL DE REDE — variação simulada
+   ============================================ */
+
+function actualizarSinal() {
+  // Simula variação realista de sinal
+  const delta = Math.random() < 0.3 ? (Math.random() < 0.5 ? -1 : 1) : 0;
+  Estado.sinal = Math.max(1, Math.min(4, Estado.sinal + delta));
+  const barras = document.querySelectorAll('.bar');
+  barras.forEach((bar, i) => {
+    if (i < Estado.sinal) {
+      bar.classList.add('active');
+    } else {
+      bar.classList.remove('active');
+    }
+  });
+}
+
+/* ============================================
+   BATERIA — diminui lentamente
+   ============================================ */
+
+function actualizarBateria() {
+  // Diminui 0.5% a cada actualização (a cada minuto)
+  if (Estado.nivelBateria > 5) {
+    Estado.nivelBateria -= 0.5;
+  }
+  const fill = document.getElementById('batteryFill');
+  if (fill) {
+    const pct = Math.max(0, Math.min(100, Estado.nivelBateria));
+    fill.style.width = pct + '%';
+    // Muda cor conforme nível
+    if (pct < 20) {
+      fill.style.background = '#ff2222';
+    } else if (pct < 40) {
+      fill.style.background = '#ffb300';
+    } else {
+      fill.style.background = 'var(--lcd-green)';
+    }
+  }
+}
+
+/* ============================================
+   MENSAGENS PUSH SIMULADAS
+   ============================================ */
+
+let indicePush = 0;
+
+function mostrarPushAleatorio() {
+  const elem = document.getElementById('pushMsg');
+  if (!elem) return;
+  // Só mostra mensagem push quando tela idle
+  if (Estado.sessaoAtiva) return;
+  indicePush = (indicePush + 1) % MensagensPush.length;
+  elem.style.opacity = '0';
+  setTimeout(() => {
+    elem.textContent = '► ' + MensagensPush[indicePush];
+    elem.style.opacity = '1';
+  }, 400);
+}
+
+/* ============================================
+   NOTIFICAÇÃO FLUTUANTE
+   ============================================ */
+
+let popupTimer = null;
+
+function mostrarPopup(msg, duracao) {
+  let popup = document.getElementById('popupNotify');
+  if (!popup) {
+    popup = document.createElement('div');
+    popup.id = 'popupNotify';
+    popup.className = 'popup-notify';
+    document.body.appendChild(popup);
+  }
+  popup.textContent = msg;
+  popup.classList.add('visible');
+  clearTimeout(popupTimer);
+  popupTimer = setTimeout(() => {
+    popup.classList.remove('visible');
+  }, duracao || 2500);
+}
+
+/* ============================================
+   TIMER DE SESSÃO (timeout USSD)
+   ============================================ */
+
+function reiniciarTimerSessao() {
+  clearTimeout(Estado.timerSessao);
+  if (Estado.sessaoAtiva) {
+    Estado.timerSessao = setTimeout(() => {
+      // Expirar sessão após 30 segundos sem actividade
+      sessaoExpirou();
+    }, 30000);
+  }
+}
+
+function sessaoExpirou() {
+  const txt = Idiomas[Estado.idiomaAtual].sessaoExpirada;
+  mostrarTituloMenu('LIBYA ONE');
+  mostrarCorpoMenu([{ num: '', label: txt, acao: null }]);
+  document.getElementById('menuContainer').style.display = 'block';
+  document.getElementById('idleScreen').style.display = 'none';
+  document.getElementById('processingScreen').style.display = 'none';
+  Estado.sessaoAtiva = false;
+  Estado.historico = [];
+  Estado.menuAtual = null;
+  Estado.entradaAtual = '';
+  actualizarEntrada();
+  removerModoEmergencia();
+  // Voltar ao idle após 3s
+  setTimeout(() => {
+    voltarIdle();
+  }, 3000);
+}
+
+/* ============================================
+   RENDERIZAÇÃO DE MENUS
+   ============================================ */
+
+function mostrarTituloMenu(titulo) {
+  const el = document.getElementById('menuTitle');
+  if (el) el.textContent = titulo;
+}
+
+function mostrarCorpoMenu(itens) {
+  const el = document.getElementById('menuBody');
+  if (!el) return;
+  el.innerHTML = '';
+  Estado.itenMenu = itens;
+  itens.forEach((item, idx) => {
+    const span = document.createElement('span');
+    span.className = 'menu-item' + (item.classe ? ' ' + item.classe : '');
+    span.setAttribute('data-idx', idx);
+    span.setAttribute('data-acao', item.acao || '');
+    span.textContent = item.label;
+    if (idx === Estado.selecaoMenu) {
+      span.classList.add('selected');
+    }
+    el.appendChild(span);
+  });
+}
+
+function actualizarSelecaoMenu() {
+  const itens = document.querySelectorAll('.menu-item');
+  itens.forEach((el, i) => {
+    if (i === Estado.selecaoMenu) {
+      el.classList.add('selected');
+    } else {
+      el.classList.remove('selected');
+    }
+  });
+}
+
+function abrirMenu(nomeMenu) {
+  const menu = Menus[nomeMenu];
+  if (!menu) {
+    mostrarErro('Menu não encontrado: ' + nomeMenu);
+    return;
+  }
+  Estado.menuAtual = nomeMenu;
+  Estado.selecaoMenu = 0;
+  // Activar/desactivar modo visual de emergência
+  if (menu.emergencia) {
+    activarModoEmergencia();
+  } else {
+    removerModoEmergencia();
+  }
+  mostrarTituloMenu(menu.titulo);
+  mostrarCorpoMenu(menu.itens);
+  document.getElementById('menuContainer').style.display = 'block';
+  document.getElementById('idleScreen').style.display = 'none';
+  document.getElementById('processingScreen').style.display = 'none';
+  reiniciarTimerSessao();
+}
+
+function activarModoEmergencia() {
+  Estado.emergenciaAtiva = true;
+  const screen = document.getElementById('mainScreen');
+  if (screen) screen.classList.add('emergency-mode');
+  somEmergencia();
+  vibrar([100, 50, 100, 50, 100]);
+}
+
+function removerModoEmergencia() {
+  Estado.emergenciaAtiva = false;
+  const screen = document.getElementById('mainScreen');
+  if (screen) screen.classList.remove('emergency-mode');
+}
+
+/* ============================================
+   PROCESSAMENTO USSD
+   ============================================ */
+
+function processarCodigo(codigo) {
+  // Verificar se é um código USSD directo
+  if (CodigosUSSD[codigo]) {
+    executarAcao(CodigosUSSD[codigo]);
+    return;
+  }
+  // Código desconhecido
+  mostrarErroUssd(codigo);
+}
+
+function mostrarErroUssd(codigo) {
+  mostrarProcessando();
+  setTimeout(() => {
+    mostrarTituloMenu('LIBYA ONE');
+    mostrarCorpoMenu([
+      { num: '', label: Idiomas[Estado.idiomaAtual].erroCode, acao: null },
+      { num: '', label: 'Código: ' + codigo, acao: null },
+      { num: '', label: 'Tente: *101#', acao: null },
+      { num: '0', label: '0. Ok', acao: '__voltar' },
+    ]);
+    document.getElementById('menuContainer').style.display = 'block';
+    document.getElementById('processingScreen').style.display = 'none';
+  }, 1500);
+}
+
+function mostrarErro(msg) {
+  mostrarTituloMenu('ERRO');
+  mostrarCorpoMenu([{ num: '', label: msg, acao: null }]);
+}
+
+// Mostrar ecrã de processamento
+function mostrarProcessando() {
+  document.getElementById('processingScreen').style.display = 'flex';
+  document.getElementById('menuContainer').style.display = 'none';
+  document.getElementById('idleScreen').style.display = 'none';
+  // Animação de pontos
+  animarPontosProcessamento();
+  somProcessando();
+}
+
+// Animação dos pontos de carregamento
+let timerPontos = null;
+const sequenciaPontos = ['●', '● ●', '● ● ●', '● ●', '●'];
+let indicePontos = 0;
+
+function animarPontosProcessamento() {
+  clearInterval(timerPontos);
+  indicePontos = 0;
+  timerPontos = setInterval(() => {
+    const el = document.getElementById('procDots');
+    if (el) {
+      el.textContent = sequenciaPontos[indicePontos % sequenciaPontos.length];
+      indicePontos++;
+    }
+  }, 300);
+}
+
+function pararAnimacaoPontos() {
+  clearInterval(timerPontos);
+}
+
+// Executar acção (abrir menu, ligar, etc.)
+function executarAcao(acao) {
+  if (!acao) return;
+
+  // Acções especiais com prefixo __
+  if (acao === '__voltar') {
+    pressBack();
+    return;
+  }
+  if (acao === 'sair') {
+    sairSessao();
+    return;
+    }
+  if (acao.startsWith('__idioma_')) {
+    const lang = acao.replace('__idioma_', '');
+    mudarIdioma(lang);
+    return;
+  }
+  if (acao.startsWith('tel:')) {
+    iniciarChamada(acao);
+    return;
+  }
+
+  // Acção de navegação — mostrar processamento + abrir menu
+  const temMenu = Menus[acao];
+  if (temMenu) {
+    mostrarProcessando();
+    const delay = 1200 + Math.random() * 1200; // 1.2 a 2.4 segundos
+    setTimeout(() => {
+      pararAnimacaoPontos();
+      // Guardar histórico para poder voltar
+      if (Estado.menuAtual) {
+        Estado.historico.push(Estado.menuAtual);
+      }
+      abrirMenu(acao);
+    }, delay);
+  } else {
+    mostrarPopup('Função em desenvolvimento', 2000);
+  }
+}
+
+function iniciarChamada(telUri) {
+  // Confirmar com o utilizador antes de ligar
+  const numero = telUri.replace('tel:', '');
+  mostrarTituloMenu('INICIAR CHAMADA?');
+  mostrarCorpoMenu([
+    { num: '', label: 'Número:', acao: null },
+    { num: '', label: numero, classe: 'avail-ok', acao: null },
+    { num: '1', label: '1. Ligar agora', acao: null },
+    { num: '0', label: '0. Cancelar', acao: '__voltar' },
+  ]);
+  document.getElementById('menuContainer').style.display = 'block';
+  document.getElementById('processingScreen').style.display = 'none';
+  // Guardar URI para quando premir 1
+  Estado.telPendente = telUri;
+}
+
+function confirmarChamada() {
+  if (Estado.telPendente) {
+    window.location.href = Estado.telPendente;
+    Estado.telPendente = null;
+  }
+}
+
+function sairSessao() {
+  const txt = Idiomas[Estado.idiomaAtual].sair;
+  mostrarTituloMenu('LIBYA ONE');
+  mostrarCorpoMenu([{ num: '', label: txt, acao: null }]);
+  document.getElementById('menuContainer').style.display = 'block';
+  document.getElementById('processingScreen').style.display = 'none';
+  Estado.sessaoAtiva = false;
+  Estado.historico = [];
+  Estado.menuAtual = null;
+  Estado.entradaAtual = '';
+  actualizarEntrada();
+  removerModoEmergencia();
+  clearTimeout(Estado.timerSessao);
+  setTimeout(() => {
+    voltarIdle();
+  }, 2000);
+}
+
+function mudarIdioma(lang) {
+  Estado.idiomaAtual = lang;
+  const nomes = { pt: 'Português', ar: 'عربي', en: 'English', fr: 'Français' };
+  mostrarPopup('Idioma: ' + (nomes[lang] || lang), 2000);
+  // Voltar ao menu principal após mudar idioma
+  setTimeout(() => {
+    if (Estado.historico.length > 0) {
+      const ant = Estado.historico.pop();
+      abrirMenu(ant);
+    }
+  }, 1500);
+}
+
+function voltarIdle() {
+  document.getElementById('idleScreen').style.display = 'flex';
+  document.getElementById('menuContainer').style.display = 'none';
+  document.getElementById('processingScreen').style.display = 'none';
+  removerModoEmergencia();
+  Estado.entradaAtual = '';
+  actualizarEntrada();
+}
+
+/* ============================================
+   ACTUALIZAÇÃO DO CAMPO DE ENTRADA
+   ============================================ */
+
+function actualizarEntrada() {
+  const el = document.getElementById('inputValue');
+  if (el) el.textContent = Estado.entradaAtual;
+}
+
+/* ============================================
+   HANDLERS DOS BOTÕES
+   ============================================ */
+
+// Pressionar tecla numérica
+function pressKey(tecla) {
+  iniciarAudio();
+  somTecla();
+  vibrar([20]);
+  // Efeito visual na tecla (flash)
+  flashTecla(tecla);
+  reiniciarTimerSessao();
+
+  // Se estiver num menu e primir número → navegar directamente
+  if (Estado.sessaoAtiva && Estado.menuAtual && !Estado.processando) {
+    const menu = Menus[Estado.menuAtual];
+    if (menu && tecla !== '*' && tecla !== '#') {
+      const item = menu.itens.find(i => i.num === tecla);
+      if (item && item.acao) {
+        Estado.entradaAtual = '';
+        actualizarEntrada();
+        if (item.acao === '__voltar') {
+          pressBack();
+        } else if (item.acao === 'sair') {
+          sairSessao();
+        } else if (item.acao && item.acao.startsWith('tel:')) {
+          iniciarChamada(item.acao);
+        } else if (item.acao && item.acao.startsWith('__idioma_')) {
+          mudarIdioma(item.acao.replace('__idioma_', ''));
+        } else if (item.acao === '1' && Estado.telPendente) {
+          confirmarChamada();
+        } else {
+          executarAcao(item.acao);
+        }
+        return;
+      }
+      // Tecla 1 especial para confirmar chamada pendente
+      if (tecla === '1' && Estado.telPendente) {
+        confirmarChamada();
+        return;
+      }
+    }
+    return; // Ignorar outras teclas quando menu está aberto
+  }
+
+  // Modo de entrada de código USSD (sem sessão activa)
+  Estado.entradaAtual += tecla;
+  actualizarEntrada();
+
+  // Detectar código completo terminado em #
+  if (Estado.entradaAtual.endsWith('#') && Estado.entradaAtual.startsWith('*')) {
+    iniciarSessaoUSSD(Estado.entradaAtual);
+  }
+}
+
+// Iniciar sessão USSD a partir do código digitado
+function iniciarSessaoUSSD(codigo) {
+  Estado.sessaoAtiva = true;
+  Estado.historico = [];
+  Estado.menuAtual = null;
+  Estado.entradaAtual = '';
+  actualizarEntrada();
+  mostrarProcessando();
+  const delay = 1800 + Math.random() * 1500; // 1.8 a 3.3 segundos
+  setTimeout(() => {
+    pararAnimacaoPontos();
+    processarCodigo(codigo);
+    reiniciarTimerSessao();
+  }, delay);
+}
+
+// Botão OK — confirmar selecção
+function pressOK() {
+  iniciarAudio();
+  somTecla();
+  vibrar([30]);
+  animarBotao('btnOK');
+  reiniciarTimerSessao();
+
+  // Se houver chamada pendente, confirmar
+  if (Estado.telPendente) {
+    confirmarChamada();
+    return;
+  }
+
+  // Se sessão activa, activar item seleccionado
+  if (Estado.sessaoAtiva && Estado.menuAtual) {
+    const itens = Estado.itenMenu;
+    if (Estado.selecaoMenu < itens.length) {
+      const item = itens[Estado.selecaoMenu];
+      if (item && item.acao) {
+        executarAcao(item.acao);
+      }
+    }
+    return;
+  }
+
+  // Se há entrada parcial, tentar executar
+  if (Estado.entradaAtual) {
+    const cod = Estado.entradaAtual;
+    Estado.entradaAtual = '';
+    actualizarEntrada();
+    iniciarSessaoUSSD(cod.endsWith('#') ? cod : cod + '#');
+  }
+}
+
+// Botão VOLTAR
+function pressBack() {
+  iniciarAudio();
+  somTecla();
+  vibrar([20]);
+  animarBotao('btnBack');
+  reiniciarTimerSessao();
+  Estado.telPendente = null;
+
+  // Apagar último caracter da entrada
+  if (!Estado.sessaoAtiva && Estado.entradaAtual.length > 0) {
+    Estado.entradaAtual = Estado.entradaAtual.slice(0, -1);
+    actualizarEntrada();
+    return;
+  }
+
+  // Navegar no histórico de menus
+  if (Estado.historico.length > 0) {
+    const menuAnterior = Estado.historico.pop();
+    Estado.menuAtual = menuAnterior;
+    Estado.selecaoMenu = 0;
+    const menu = Menus[menuAnterior];
+    if (menu) {
+      if (menu.emergencia) {
+        activarModoEmergencia();
+      } else {
+        removerModoEmergencia();
+      }
+      mostrarTituloMenu(menu.titulo);
+      mostrarCorpoMenu(menu.itens);
+      document.getElementById('menuContainer').style.display = 'block';
+      document.getElementById('processingScreen').style.display = 'none';
+    }
+    return;
+  }
+
+  // Voltar ao idle se não há histórico
+  if (Estado.sessaoAtiva) {
+    sairSessao();
+  }
+}
+
+// Botão MENU — atalho para menu principal
+function pressMenu() {
+  iniciarAudio();
+  somTecla();
+  vibrar([20]);
+  animarBotao('btnMenu');
+  iniciarSessaoUSSD('*101#');
+}
+
+// Navegação D-pad para cima
+function navUp() {
+  iniciarAudio();
+  somTecla();
+  vibrar([15]);
+  if (Estado.itenMenu.length === 0) return;
+  Estado.selecaoMenu = Math.max(0, Estado.selecaoMenu - 1);
+  actualizarSelecaoMenu();
+  reiniciarTimerSessao();
+}
+
+// Navegação D-pad para baixo
+function navDown() {
+  iniciarAudio();
+  somTecla();
+  vibrar([15]);
+  if (Estado.itenMenu.length === 0) return;
+  Estado.selecaoMenu = Math.min(Estado.itenMenu.length - 1, Estado.selecaoMenu + 1);
+  actualizarSelecaoMenu();
+  reiniciarTimerSessao();
+}
+
+function navLeft() {
+  pressBack();
+}
+
+function navRight() {
+  pressOK();
+}
+
+
+/* ============================================
+   ANIMAÇÕES VISUAIS DOS BOTÕES
+   ============================================ */
+
+function animarBotao(id) {
+  const btn = document.getElementById(id);
+  if (!btn) return;
+  btn.classList.add('pressed');
+  setTimeout(() => btn.classList.remove('pressed'), 150);
+}
+
+function flashTecla(tecla) {
+  // Encontrar o botão pela tecla
+  const botoes = document.querySelectorAll('.key');
+  botoes.forEach(btn => {
+    const num = btn.querySelector('.key-num');
+    if (num && num.textContent === tecla) {
+      btn.classList.add('key-flash');
+      setTimeout(() => btn.classList.remove('key-flash'), 120);
+    }
+  });
+}
+
+
+// Botão END — desligar/encerrar sessão (botão vermelho do telefone)
+function pressEnd() {
+  iniciarAudio();
+  somTecla();
+  vibrar([60]);
+  animarBotao('btnEnd');
+  // Se sessão ativa, encerrar
+  if (Estado.sessaoAtiva) {
+    sairSessao();
+  } else {
+    // Limpar entrada
+    Estado.entradaAtual = '';
+    actualizarEntrada();
+    voltarIdle();
+  }
+}
+
+/* ============================================
+   INICIALIZAÇÃO DA APLICAÇÃO
+   ============================================ */
+
+function init() {
+  // Actualizar relógio imediatamente e depois a cada segundo
+  actualizarRelogio();
+  setInterval(actualizarRelogio, 1000);
+
+  // Actualizar sinal a cada 4 segundos
+  actualizarSinal();
+  setInterval(actualizarSinal, 4000);
+  // Iniciar com barras activas
+  document.querySelectorAll('.bar').forEach((b, i) => {
+    if (i < Estado.sinal) b.classList.add('active');
+  });
+
+  // Actualizar bateria a cada 60 segundos
+  actualizarBateria();
+  Estado.timerBateria = setInterval(actualizarBateria, 60000);
+
+  // Mostrar mensagens push periódicas (a cada 8s, só no idle)
+  setInterval(mostrarPushAleatorio, 8000);
+  // Primeira mensagem push após 3s
+  setTimeout(mostrarPushAleatorio, 3000);
+
+  // Evento de toque na tela idle — iniciar código
+  document.getElementById('idleScreen').addEventListener('click', () => {
+    iniciarAudio();
+    // Digitar *101# automaticamente ao tocar na tela idle
+    pressMenu();
+  });
+
+  // Teclado físico do smartphone (opcional — para demo)
+  document.addEventListener('keydown', (e) => {
+    const mapa = {
+      '0': '0', '1': '1', '2': '2', '3': '3', '4': '4',
+      '5': '5', '6': '6', '7': '7', '8': '8', '9': '9',
+      '*': '*', '#': '#',
+      'Enter': null, 'Backspace': null, 'Escape': null
+    };
+    if (e.key in mapa) {
+      iniciarAudio();
+      if (e.key === 'Enter') pressOK();
+      else if (e.key === 'Backspace') pressBack();
+      else if (e.key === 'Escape') pressMenu();
+      else pressKey(e.key);
+    }
+    if (e.key === 'ArrowUp') navUp();
+    if (e.key === 'ArrowDown') navDown();
+    if (e.key === 'ArrowLeft') navLeft();
+    if (e.key === 'ArrowRight') navRight();
+  });
+
+  // Prevenir zoom por duplo toque em Android
+  document.addEventListener('touchstart', (e) => {
+    if (e.touches.length > 1) e.preventDefault();
+  }, { passive: false });
+
+  console.log('Libya One USSD Simulator iniciado. Versão 1.0');
+  console.log('Prima *101# para começar ou clique em MENU.');
+}
+
+// Executar inicialização quando DOM estiver pronto
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
+
+  </script>
+
+  <script>
+// ---- SERVICE WORKER INLINE ----
+// Registado como blob para funcionar sem servidor externo
+const swCode = `
+const CACHE = 'libya-one-v1';
+const ASSETS = ['./', './index.html'];
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));
+  self.skipWaiting();
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(keys =>
+    Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
+  ));
+  self.clients.claim();
+});
+self.addEventListener('fetch', e => {
+  e.respondWith(
+    caches.match(e.request).then(r => r || fetch(e.request).catch(() => caches.match('./')))
+  );
+});
+`;
+
+if ('serviceWorker' in navigator) {
+  const blob = new Blob([swCode], { type: 'application/javascript' });
+  const swUrl = URL.createObjectURL(blob);
+  navigator.serviceWorker.register(swUrl).then(() => {
+    console.log('Libya One SW registado com sucesso');
+  }).catch(err => {
+    console.warn('SW via blob não suportado, tentando fallback:', err);
+  });
+}
+  </script>
+</body>
+</html>
